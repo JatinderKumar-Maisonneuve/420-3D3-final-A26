@@ -30,11 +30,27 @@ def historique() -> list:
     return list(_ventes)
 
 
+
+
+
+from abc import ABC, abstractmethod
+
+class ComposantVentes(ABC):
+
+    @abstractmethod
+    def ventes_totales(self):
+       pass
+    @abstractmethod
+    def nombre_transactions(self):
+       pass
+
+
+
 # ============================================================
 # Employe
 # ============================================================
 
-class Employe:
+class Employe(ComposantVentes):
     def __init__(self, nom: str):
         self._nom = nom
 
@@ -65,7 +81,7 @@ class Employe:
 # Succursale
 # ============================================================
 
-class Succursale:
+class Succursale(ComposantVentes):
     def __init__(self, nom: str):
         self._nom = nom
         self._employes = []
@@ -77,17 +93,18 @@ class Succursale:
     def ajouter_employe(self, employe: Employe) -> None:
         self._employes.append(employe)
 
+   
+
     def ventes_totales(self) -> float:
-        total = 0.0
-        for e in self._employes:
-            total += e.ventes_totales()
-        return total
+          return sum(c.ventes_totales() for c in self._employes)
+
+
+   
 
     def nombre_transactions(self) -> int:
-        count = 0
-        for e in self._employes:
-            count += e.nombre_transactions()
-        return count
+               return sum(c.nombre_transactions() for c in self._employes)
+
+
 
     def afficher(self, indent: int = 0) -> None:
         prefix = "  " * indent
@@ -100,7 +117,7 @@ class Succursale:
 # Region
 # ============================================================
 
-class Region:
+class Region(ComposantVentes):
     def __init__(self, nom: str):
         self._nom = nom
         self._succursales = []
@@ -111,18 +128,13 @@ class Region:
 
     def ajouter_succursale(self, succursale: Succursale) -> None:
         self._succursales.append(succursale)
-
+    
     def ventes_totales(self) -> float:
-        total = 0.0
-        for s in self._succursales:
-            total += s.ventes_totales()
-        return total
+        return sum(e.ventes_totales() for e in self._succursales)
+
 
     def nombre_transactions(self) -> int:
-        count = 0
-        for s in self._succursales:
-            count += s.nombre_transactions()
-        return count
+       return sum(e.nombre_transactions() for e in self._succursales)
 
     def afficher(self, indent: int = 0) -> None:
         prefix = "  " * indent
@@ -131,11 +143,68 @@ class Region:
             s.afficher(indent + 1)
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # ============================================================
 # Compagnie
 # ============================================================
 
-class Compagnie:
+class Compagnie(ComposantVentes):
     def __init__(self, nom: str):
         self._nom = nom
         self._regions = []
@@ -148,16 +217,10 @@ class Compagnie:
         self._regions.append(region)
 
     def ventes_totales(self) -> float:
-        total = 0.0
-        for r in self._regions:
-            total += r.ventes_totales()
-        return total
+           return sum(e.ventes_totales() for e in self._regions)
 
     def nombre_transactions(self) -> int:
-        count = 0
-        for r in self._regions:
-            count += r.nombre_transactions()
-        return count
+          return sum(e.nombre_transactions() for e in self._regions)
 
     def afficher(self, indent: int = 0) -> None:
         prefix = "  " * indent
@@ -170,38 +233,71 @@ class Compagnie:
 # Programme principal — pour tester
 # ============================================================
 
-if __name__ == "__main__":
+#if __name__ == "__main__":
     # Ventes
-    enregistrer_vente("Alice", 59.99, "Jeux vidéo")
-    enregistrer_vente("Alice", 24.50, "Cartes à collectionner")
-    enregistrer_vente("Bob",   89.99, "Jeux vidéo")
-    enregistrer_vente("Carol", 44.00, "Jeux de société")
-    enregistrer_vente("Carol", 12.75, "Cartes à collectionner")
+    #enregistrer_vente("Alice", 59.99, "Jeux vidéo")
+    #enregistrer_vente("Alice", 24.50, "Cartes à collectionner")
+    #enregistrer_vente("Bob",   89.99, "Jeux vidéo")
+    #enregistrer_vente("Carol", 44.00, "Jeux de société")
+    #enregistrer_vente("Carol", 12.75, "Cartes à collectionner")
 
     # Employés
-    alice = Employe("Alice")
-    bob   = Employe("Bob")
-    carol = Employe("Carol")
+    #alice = Employe("Alice")
+    #bob   = Employe("Bob")
+    #carol = Employe("Carol")
 
     # Succursales
-    montreal = Succursale("Montréal-Centre")
-    montreal.ajouter_employe(alice)
-    montreal.ajouter_employe(bob)
+    #montreal = Succursale("Montréal-Centre")
+    #montreal.ajouter_employe(alice)
+    #montreal.ajouter_employe(bob)
 
-    laval = Succursale("Laval")
-    laval.ajouter_employe(carol)
+    #laval = Succursale("Laval")
+    #laval.ajouter_employe(carol)
 
     # Région et compagnie
-    quebec = Region("Québec")
-    quebec.ajouter_succursale(montreal)
-    quebec.ajouter_succursale(laval)
+    #quebec = Region("Québec")
+    #quebec.ajouter_succursale(montreal)
+    #quebec.ajouter_succursale(laval)
 
-    gamezone = Compagnie("GameZone Inc.")
-    gamezone.ajouter_region(quebec)
+    #gamezone = Compagnie("GameZone Inc.")
+    #gamezone.ajouter_region(quebec)
 
     # Affichage
-    gamezone.afficher()
-    print()
-    print(f"Ventes totales : {gamezone.ventes_totales():.2f} $")
-    print(f"Nombre de transactions : {gamezone.nombre_transactions()}")
-    print(f"Totaux par catégorie : {total_par_categorie()}")
+    #gamezone.afficher()
+    #print()
+    #print(f"Ventes totales : {gamezone.ventes_totales():.2f} $")
+    #print(f"Nombre de transactions : {gamezone.nombre_transactions()}")
+    #print(f"Totaux par catégorie : {total_par_categorie()}")
+
+
+# ============================================================
+# Programme principal — pour tester
+# ============================================================
+
+
+def creer_composant(type_composant: str, donnees: dict) -> ComposantVentes:
+    if type_composant == "Employe":
+        return Employe(donnees["nom"])
+    elif type_composant == "Succursale":
+        return Succursale(donnees["nom"])
+    elif type_composant == "Region":
+        return Region(donnees["nom"])
+    elif type_composant == "Compagnie":
+        return Compagnie(donnees["nom"])
+    else:
+        raise ValueError(f"Type inconnu : {type_composant}")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
