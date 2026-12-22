@@ -6,34 +6,86 @@
 # l'ancienne API de magasin.py. Suivez les TODO ci-dessous.
 # Le reste du fichier (_vers_dict, route) ne change pas.
 # ============================================================
+
+
+
+
+
 import os, sys
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+#sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+
 
 from flask import Flask, render_template
 # TODO (Partie B) : remplacer enregistrer_vente, total_par_categorie et
 # historique par RegistreVentes (importé depuis magasin)
-from magasin import (Employe, Succursale, Region, Compagnie,
-                     enregistrer_vente, total_par_categorie, historique)
+from magasin import Employe, Succursale, Region, Compagnie, creer_composant, RegistreVentes
 
 app = Flask(__name__)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 # ── Données : ventes ───────────────────────────────────────
 # TODO (Partie B) : remplacer chaque appel à enregistrer_vente(...)
 # par RegistreVentes().enregistrer(...)
 
-enregistrer_vente("Alice",  59.99, "Jeux vidéo")
-enregistrer_vente("Alice",  24.50, "Cartes à collectionner")
-enregistrer_vente("Alice", 119.00, "Jeux vidéo")
-enregistrer_vente("Bob",    89.99, "Jeux vidéo")
-enregistrer_vente("Bob",    34.25, "Jeux de société")
-enregistrer_vente("Carol",  44.00, "Jeux de société")
-enregistrer_vente("Carol",  12.75, "Cartes à collectionner")
-enregistrer_vente("David",  79.99, "Jeux vidéo")
-enregistrer_vente("David",  19.99, "Cartes à collectionner")
-enregistrer_vente("Emma",   64.50, "Jeux de société")
-enregistrer_vente("Emma",   29.99, "Jeux vidéo")
-enregistrer_vente("Félix",  15.00, "Cartes à collectionner")
+registre = RegistreVentes()
+registre.Renregistrer("Alice",  59.99, "Jeux vidéo")
+registre.Renregistrer("Alice",  24.50, "Cartes à collectionner")
+registre.Renregistrer("Alice", 119.00, "Jeux vidéo")
+registre.Renregistrer("Bob",    89.99, "Jeux vidéo")
+registre.Renregistrer("Bob",    34.25, "Jeux de société")
+registre.Renregistrer("Carol",  44.00, "Jeux de société")
+registre.Renregistrer("Carol",  12.75, "Cartes à collectionner")
+registre.enregistrer("David",  79.99, "Jeux vidéo")
+registre.enregistrer("David",  19.99, "Cartes à collectionner")
+registre.enregistrer("Emma",   64.50, "Jeux de société")
+registre.enregistrer("Emma",   29.99, "Jeux vidéo")
+registre.enregistrer("Félix",  15.00, "Cartes à collectionner")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 # ── Données : hiérarchie ───────────────────────────────────
@@ -41,18 +93,18 @@ enregistrer_vente("Félix",  15.00, "Cartes à collectionner")
 # et ajouter_region(...) par ajouter(...)
 
 montreal = Succursale("Montréal-Centre")
-montreal.ajouter_employe(Employe("Alice"))
-montreal.ajouter_employe(Employe("Bob"))
+montreal.ajouter_succursale(Employe("Alice"))
+montreal.ajouter_succursale(Employe("Bob"))
 
 laval = Succursale("Laval")
-laval.ajouter_employe(Employe("Carol"))
+laval.ajouter_succursale(Employe("Carol"))
 
 quebec_ville = Succursale("Québec-Ville")
-quebec_ville.ajouter_employe(Employe("David"))
+quebec_ville.ajouter_succursale(Employe("David"))
 
 ottawa = Succursale("Ottawa")
-ottawa.ajouter_employe(Employe("Emma"))
-ottawa.ajouter_employe(Employe("Félix"))
+ottawa.ajouter_succursale(Employe("Emma"))
+ottawa.ajouter_succursale(Employe("Félix"))
 
 region_quebec = Region("Québec")
 region_quebec.ajouter_succursale(montreal)
@@ -63,8 +115,8 @@ region_ontario = Region("Ontario")
 region_ontario.ajouter_succursale(ottawa)
 
 compagnie = Compagnie("GameZone Inc.")
-compagnie.ajouter_region(region_quebec)
-compagnie.ajouter_region(region_ontario)
+compagnie.ajouter(region_quebec)
+compagnie.ajouter(region_ontario)
 
 
 # ── Helpers ────────────────────────────────────────────────
@@ -114,3 +166,9 @@ def index():
 
 if __name__ == "__main__":
     app.run(debug=True)
+
+
+
+
+
+

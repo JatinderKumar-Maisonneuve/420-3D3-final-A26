@@ -12,22 +12,22 @@
 # Registre des ventes (liste globale + fonctions libres)
 # ============================================================
 
-_ventes = []   # chaque vente : {"employe": str, "montant": float, "categorie": str}
+#_ventes = []   # chaque vente : {"employe": str, "montant": float, "categorie": str}
 
 
-def enregistrer_vente(employe_nom: str, montant: float, categorie: str) -> None:
-    _ventes.append({"employe": employe_nom, "montant": montant, "categorie": categorie})
+#def enregistrer_vente(employe_nom: str, montant: float, categorie: str) -> None:
+    #_#ventes.append({"employe": employe_nom, "montant": montant, "categorie": categorie})
 
 
-def total_par_categorie() -> dict:
-    totaux = {}
-    for v in _ventes:
-        totaux[v["categorie"]] = totaux.get(v["categorie"], 0.0) + v["montant"]
-    return totaux
+#def total_par_categorie() -> dict:
+    #totaux = {}
+    #for v in _ventes:
+        #totaux[v["categorie"]] = totaux.get(v["categorie"], 0.0) + v["montant"]
+    #return totaux
 
 
-def historique() -> list:
-    return list(_ventes)
+#def historique() -> list:
+    #return list(_ventes)
 
 
 
@@ -142,64 +142,6 @@ class Region(ComposantVentes):
         for s in self._succursales:
             s.afficher(indent + 1)
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 # ============================================================
 # Compagnie
 # ============================================================
@@ -273,11 +215,33 @@ class Compagnie(ComposantVentes):
 # ============================================================
 # Programme principal — pour tester
 # ============================================================
+class RegistreVentes:
+    def __init__(self):
+        self._ventes = []   # chaque vente : {"employe": str, "montant": float, "categorie": str}
 
+    def enregistrer(self, employe_nom: str, montant: float, categorie: str) -> None:
+        self._ventes.append({"employe": employe_nom, "montant": montant, "categorie": categorie})
+
+    def total_par_categorie(self) -> dict:
+        totaux = {}
+        for v in self._ventes:
+            totaux[v["categorie"]] = totaux.get(v["categorie"], 0.0) + v["montant"]
+        return totaux
+
+    def historique(self) -> list:
+        return list(self._ventes)
+
+
+
+
+
+
+
+    
 
 def creer_composant(type_composant: str, donnees: dict) -> ComposantVentes:
     if type_composant == "Employe":
-        return Employe(donnees["nom"])
+        #return Employe(donnees["nom"])
     elif type_composant == "Succursale":
         return Succursale(donnees["nom"])
     elif type_composant == "Region":
